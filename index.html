@@ -150,6 +150,41 @@ fieldset.bad{border-top:2px solid var(--err)!important}
 .tl li::after{content:"";position:absolute;inset-inline-start:16.500px;top:40px;bottom:2px;width:1px;background:rgba(247,228,166,.5)}
 .tl li:last-child{padding-bottom:0}
 .tl li:last-child::after{display:none}
+.rules{margin:0 0 18px;padding:0;list-style:none}
+.rules li{position:relative;padding-inline-start:26px;margin-bottom:12px;color:#eef2fb}
+.rules li::before{content:"";position:absolute;inset-inline-start:2px;top:.62em;width:11px;height:11px;border-radius:3px;background:var(--foilgrad);transform:rotate(45deg)}
+.notice.must{margin:0 0 30px}
+.notice.must b{display:block;font-family:var(--display);font-size:19px;color:var(--foil-l);margin-bottom:2px}
+.qh{font-family:var(--display);font-weight:700;font-size:23px;line-height:1.4;color:var(--foil-l);margin:0 0 14px}
+.req{color:#fff;font-weight:600;margin:0 0 16px}
+.qnote{display:none;border:1px solid var(--foil);border-radius:14px;padding:14px 16px;background:rgba(247,228,166,.1);margin:0 0 22px}
+.qnote p{margin:0 0 12px;color:#fff}
+.qonly .qnote{display:block}
+.qonly .req,.qonly #reviewCard,.qonly #send,.qonly .fine,.qonly #sent,.qonly .nav3,.qonly .fab{display:none!important}
+.qhint{margin:0 0 12px;font-size:16.5px;color:var(--foil-l);font-weight:600}
+.qerr{display:none;background:#fdecea;color:#8f1d12;border-radius:12px;padding:10px 14px;font-weight:600;font-size:16.5px;margin:0 0 14px}
+.qerr.on{display:block}
+.qs{counter-reset:q;list-style:none;margin:0 0 30px;padding:0;display:grid;gap:14px}
+.qs li{counter-increment:q}
+.qs label{display:block;position:relative;cursor:pointer}
+.qs input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.qc{display:block;border:1.5px solid rgba(247,228,166,.5);border-radius:16px;padding:16px 18px;background:rgba(255,255,255,.05)}
+.qt{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:700;font-size:20px;line-height:1.4;color:#fff;margin-bottom:8px}
+.qt::before{content:counter(q);flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:20px;line-height:1;background:var(--foilgrad);color:var(--deep)}
+.qp{display:block;color:#e6ecfa}
+.qpick{display:none}
+.js .qpick{display:inline-block;margin-top:12px;font-family:var(--display);font-weight:700;font-size:16px;line-height:1.5;border-radius:999px;padding:5px 16px;border:1.5px solid rgba(247,228,166,.65);color:var(--foil-l)}
+.js .qpick::after{content:"اختر هذا السؤال"}
+.qs input:checked + .qc{background:rgba(247,228,166,.16);border-color:var(--foil-l);box-shadow:0 0 0 2px var(--foil)}
+.js .qs input:checked + .qc .qpick{background:var(--foilgrad);color:var(--deep);border-color:transparent}
+.js .qs input:checked + .qc .qpick::after{content:"✓ اخترت هذا السؤال"}
+.qs input:focus-visible + .qc{outline:3px solid #fff;outline-offset:3px}
+.toq{display:none}
+.js .toq{display:block;width:100%;margin-top:12px;font-family:var(--display);font-weight:700;font-size:18px;line-height:1.5;border-radius:999px;padding:11px 18px;border:0;background:var(--royal);color:#fff;cursor:pointer}
+.fab{display:none}
+.js.fabon .step.on .fab{display:block;position:fixed;inset-inline-start:16px;bottom:18px;z-index:6;font-family:var(--display);font-weight:700;font-size:17px;line-height:1.5;border-radius:999px;padding:10px 20px;border:0;background:var(--foilgrad);color:var(--deep);cursor:pointer;box-shadow:0 12px 26px -8px rgba(4,14,42,.9)}
+.js.fabon .wrap{padding-bottom:110px}
+.toq:focus-visible,.fab:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .review{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);font-size:16.5px;line-height:1.65}
 .review dt,.review dd{padding:9px 0;border-bottom:1px dashed #dccb97;margin:0}
 .review dt{color:#5b6788}
@@ -321,7 +356,7 @@ fieldset.bad{border-top:2px solid var(--err)!important}
         </div>
       </fieldset>
       <p class="err" id="err" role="alert">أكمل الحقول المحددة بالأحمر لتنتقل إلى التسجيل الصوتي.</p>
-      <p class="last"><b>بعد هذه البيانات تبقى خطوة أخيرة</b>رسالة صوتية مدتها دقيقة، تسجّلها في واتساب باللغة الأجنبية التي تتقنها.</p>
+      <p class="last"><b>بعد هذه البيانات تبقى خطوة أخيرة</b>تختار سؤالاً من سبعة لكل لغة تتقدم بها، وتسجّل جوابك عنه في واتساب.</p>
     </form>
   </div>
   <div class="nav">
@@ -332,14 +367,42 @@ fieldset.bad{border-top:2px solid var(--err)!important}
 
 <!-- STEP 3 -->
 <section class="step" data-step="3">
-  <div class="sec">
+  <div class="sec" id="questions">
+    <h2>اختر سؤالك للتسجيل الصوتي</h2>
+    <p class="req">الإجابة عن أحد هذه الأسئلة شرط أساسي في التقديم. اضغط على السؤال الذي تختاره، ثم سجّل جوابك عنه في واتساب.</p>
+    <div class="qnote">
+      <p>هذه قائمة الأسئلة. سجّل جوابك في محادثة واتساب مع أمازون كلينك، وابدأه باسمك ورقم السؤال.</p>
+      <button type="button" class="back" data-go="1">لم أرسل طلبي بعد: ابدأ التقديم</button>
+    </div>
+    <ul class="rules">
+      <li>اختر سؤالاً واحداً من الأسئلة السبعة أدناه وأجب عنه بتسجيل صوتي باللغة التي تتقدم بها.</li>
+      <li>إذا كنت تتقدم بأكثر من لغة، اختر سؤالاً مختلفاً لكل لغة (لغتان = سؤالان مختلفان، ثلاث لغات = ثلاثة أسئلة مختلفة)، ويُمنع تكرار نفس السؤال بلغة أخرى.</li>
+      <li>المدة المطلوبة: من 45 إلى 75 ثانية لكل تسجيل.</li>
+      <li>تستطيع الرجوع إلى هذه القائمة في أي وقت، وتغيير سؤالك قبل أن تسجّل.</li>
+    </ul>
+    <p class="notice must"><b>شرط مهم</b>ابدأ كل تسجيل بذكر اسمك ورقم السؤال الذي اخترته، وتحدث بعفوية كأنك ترسل رسالة واتساب حقيقية. يُفضّل عدم القراءة من نص مكتوب.</p>
+
+    <h3 class="qh">الأسئلة، اختر منها</h3>
+    <p class="qhint" id="qhint">اختر سؤالاً لكل لغة تتقدم بها.</p>
+    <p class="qerr" id="qerr" role="alert"></p>
+    <ol class="qs">
+      <li><label><input type="checkbox" name="q" value="1"><span class="qc"><span class="qt">اعتراض السعر</span><span class="qp">مريض أرسل لك: «وجدت نفس العملية في عيادة أخرى أرخص بـ 700 دولار، لماذا أدفع عندكم أكثر؟» سجّل ردك عليه كأنك تخاطبه الآن.</span><span class="qpick" aria-hidden="true"></span></span></label></li>
+      <li><label><input type="checkbox" name="q" value="2"><span class="qc"><span class="qt">طلب ضمان <bdi dir="ltr">100%</bdi></span><span class="qp">مريض على وشك الحجز سألك: «هل تضمن لي <bdi dir="ltr">100%</bdi> أن النتيجة ستكون مثالية وبلا أي مضاعفات؟» كيف ترد عليه الآن بصوتك؟</span><span class="qpick" aria-hidden="true"></span></span></label></li>
+      <li><label><input type="checkbox" name="q" value="3"><span class="qc"><span class="qt">الخوف والتأجيل</span><span class="qp">مريض مهتم جداً لكنه قال لك: «أنا خائف من السفر وحدي لبلد آخر لإجراء عملية، أفكر أن أؤجلها للسنة القادمة.» سجّل ردك عليه الآن.</span><span class="qpick" aria-hidden="true"></span></span></label></li>
+      <li><label><input type="checkbox" name="q" value="4"><span class="qc"><span class="qt">اختفاء المريض بعد السعر</span><span class="qp">مريض أخذ منك كامل التفاصيل والسعر، ثم قرأ رسالتك الأخيرة ولم يرد منذ 5 أيام. سجّل الرسالة الصوتية التي سترسلها له الآن لإعادة فتح الحوار.</span><span class="qpick" aria-hidden="true"></span></span></label></li>
+      <li><label><input type="checkbox" name="q" value="5"><span class="qc"><span class="qt">موقف رفض حقيقي</span><span class="qp">احكِ عن موقف حقيقي حاولت فيه إقناع عميل، أو شخص في عملك السابق، بشيء ورفض، أو عن صفقة ضاعت منك: ما الذي حدث بالضبط، وما الذي تكتشف اليوم أنك كنت ستغيره في أسلوبك؟</span><span class="qpick" aria-hidden="true"></span></span></label></li>
+      <li><label><input type="checkbox" name="q" value="6"><span class="qc"><span class="qt">أول رسالة</span><span class="qp">مريض جديد كتب لك كلمة واحدة: «السعر؟» سجّل ردك عليه.</span><span class="qpick" aria-hidden="true"></span></span></label></li>
+      <li><label><input type="checkbox" name="q" value="7"><span class="qc"><span class="qt">اعتراض الأهل</span><span class="qp">مريض قال لك: «أنا مقتنع، لكن أهلي رافضون أن أسافر لعملية في الخارج.» سجّل ردك عليه الآن.</span><span class="qpick" aria-hidden="true"></span></span></label></li>
+    </ol>
+  </div>
+
+  <div class="sec" id="howwa">
     <h2>الرسالة الصوتية تُسجَّل في واتساب</h2>
     <p class="notice">لا يوجد تسجيل داخل هذه الصفحة. التسجيل يتم في محادثة واتساب مع أمازون كلينك، بعد أن ترسل بياناتك.</p>
     <ol class="tl">
       <li>اضغط الزر الأخضر في الأسفل، فيفتح واتساب على محادثتنا وبياناتك مكتوبة وجاهزة.</li>
       <li>اضغط إرسال داخل واتساب لتصلنا بياناتك.</li>
-      <li>في نفس المحادثة، اضغط مطولاً على أيقونة الميكروفون وسجّل رسالة صوتية مدتها دقيقة تقريباً.</li>
-      <li>تكلّم باللغة الأجنبية التي تتقنها: من أنت، ما خبرتك، ولماذا تناسبك هذه الوظيفة.</li>
+      <li>في نفس المحادثة، اضغط مطولاً على أيقونة الميكروفون وسجّل جوابك عن السؤال الذي اخترته.</li>
     </ol>
   </div>
 
@@ -356,10 +419,12 @@ fieldset.bad{border-top:2px solid var(--err)!important}
 
   <div class="sent" id="sent" role="status">
     <b>فُتح واتساب؟ بقيت خطوتان هناك</b>
-    اضغط إرسال لرسالة البيانات، ثم سجّل رسالتك الصوتية في نفس المحادثة. بعدها نراجع طلبك ونتواصل معك إذا تم قبولك.
+    اضغط إرسال لرسالة البيانات، ثم سجّل جوابك الصوتي في نفس المحادثة، وابدأه باسمك ورقم السؤال. نسيت السؤال أو تريد تغييره؟ ارجع إلى القائمة من هذا الزر، أو من الرابط في آخر رسالتك على واتساب.
+    <button type="button" class="toq" data-q>ارجع إلى قائمة الأسئلة</button>
   </div>
 
-  <div class="nav"><button type="button" class="back" data-go="2">تعديل البيانات</button></div>
+  <div class="nav nav3"><button type="button" class="back" data-go="2">تعديل البيانات</button></div>
+  <button type="button" class="fab" data-q>قائمة الأسئلة</button>
 </section>
 
 <footer class="out">
@@ -418,9 +483,25 @@ fieldset.bad{border-top:2px solid var(--err)!important}
     return ok;
   }
 
-  function show(n) {
-    var failed = false;
-    if (n === 3 && !validate()) { n = 2; failed = true; }
+  var root = document.documentElement;
+  var qBoxes = document.querySelectorAll('input[name="q"]');
+  var qErr = document.getElementById("qerr"), qHint = document.getElementById("qhint"), qHintDefault = qHint.textContent;
+  var KEY = "ac_careers_v1";
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; } }
+  function save(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+  function picked() { return Array.prototype.filter.call(qBoxes, function (c) { return c.checked; }).map(function (c) { return c.value; }); }
+  function need() { return Math.min(Math.max(langs().length, 1), qBoxes.length); }
+  function qWord(n) { return n === 1 ? "سؤالاً واحداً" : n === 2 ? "سؤالين مختلفين" : n + " أسئلة مختلفة"; }
+  function lWord(n) { return n === 1 ? "لغة واحدة" : n === 2 ? "لغتين" : n + " لغات"; }
+  function hint() {
+    var n = langs().length;
+    qHint.textContent = !n ? qHintDefault : n === 1 ? "اخترت لغة واحدة في بياناتك: اختر سؤالاً واحداً." : "اخترت " + lWord(n) + " في بياناتك: اختر " + qWord(need()) + "، سؤالاً لكل لغة.";
+  }
+  function toQ() {
+    var el = document.getElementById("questions");
+    window.scrollTo(0, el.getBoundingClientRect().top + window.pageYOffset - bar.offsetHeight - 10);
+  }
+  function setTabs(n) {
     steps.forEach(function (s) { s.classList.toggle("on", +s.dataset.step === n); });
     tabs.forEach(function (d) {
       var k = +d.dataset.go;
@@ -428,7 +509,16 @@ fieldset.bad{border-top:2px solid var(--err)!important}
       d.classList.toggle("done", k < n);
       if (k === n) d.setAttribute("aria-current", "step"); else d.removeAttribute("aria-current");
     });
+  }
+  function showQ() { root.classList.add("qonly"); setTabs(3); tabs.forEach(function (d) { d.classList.remove("done"); }); hint(); toQ(); }
+
+  function show(n) {
+    var failed = false;
+    root.classList.remove("qonly");
+    if (n === 3 && !validate()) { n = 2; failed = true; }
+    setTabs(n);
     if (n === 3) {
+      hint();
       var dl = document.getElementById("review"); dl.textContent = "";
       rows().forEach(function (p) {
         var dt = document.createElement("dt"), d2 = document.createElement("dd");
@@ -443,6 +533,7 @@ fieldset.bad{border-top:2px solid var(--err)!important}
 
   function clearErr() { if (!form.querySelector(".bad")) err.classList.remove("on"); }
   document.addEventListener("click", function (e) {
+    if (e.target.closest("[data-q]")) { toQ(); return; }
     var go = e.target.closest("[data-go]");
     if (go) { show(+go.dataset.go); return; }
     if (dd.open && !dd.contains(e.target)) dd.open = false;
@@ -457,12 +548,37 @@ fieldset.bad{border-top:2px solid var(--err)!important}
   document.getElementById("send").addEventListener("click", function (e) {
     e.preventDefault();
     if (!validate()) { show(2); return; }
+    var p = picked(), n = need();
+    if (p.length !== n) {
+      qErr.textContent = "اختر " + qWord(n) + " قبل الإرسال، " + (n === 1 ? "فقد اخترت لغة واحدة" : "سؤالاً لكل لغة") + ". عدد ما اخترته الآن: " + p.length + ".";
+      qErr.classList.add("on"); toQ(); return;
+    }
     var msg = [TITLE]
       .concat(rows().map(function (p) { return p[0] + ": " + p[1]; }))
-      .concat(["", "رسالتي الصوتية (دقيقة واحدة) بعد هذه الرسالة."]).join("\n");
+      .concat(["", "الأسئلة التي اخترتها للتسجيل:"])
+      .concat(Array.prototype.filter.call(qBoxes, function (c) { return c.checked; }).map(function (c) {
+        return c.value + ". " + c.parentNode.querySelector(".qt").textContent.replace(/\s+/g, " ").trim();
+      }))
+      .concat(["", "تسجيلي الصوتي بعد هذه الرسالة.", "قائمة الأسئلة: https://careers.amazon-clinic.net/#questions"]).join("\n");
     window.open("https://api.whatsapp.com/send?phone=" + WA_NUMBER + "&text=" + encodeURIComponent(msg), "_blank", "noopener");
     document.getElementById("sent").classList.add("on");
+    root.classList.add("fabon");
+    save({ q: p, sent: Date.now() });
   });
+
+  Array.prototype.forEach.call(qBoxes, function (c) {
+    c.addEventListener("change", function () {
+      qErr.classList.remove("on");
+      var st = load(); st.q = picked(); save(st);
+    });
+  });
+  (function () {
+    var st = load();
+    if (st.q && st.q.length) Array.prototype.forEach.call(qBoxes, function (c) { c.checked = st.q.indexOf(c.value) > -1; });
+    var recent = st.sent && Date.now() - st.sent < 48 * 3600 * 1000;
+    if (location.hash === "#questions" || recent) setTimeout(showQ, 0);
+    window.addEventListener("hashchange", function () { if (location.hash === "#questions") showQ(); });
+  })();
 })();
 </script>
 <noscript><style>#reviewCard{display:none}</style></noscript>
